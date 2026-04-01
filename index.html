@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gen AI + Full Stack Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --accent1: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --accent5: #a8edea;
+    --glow1: rgba(108,99,255,0.15);
+    --glow2: rgba(0,212,170,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 72px 0 48px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(108,99,255,0.4);
+    background: rgba(108,99,255,0.08);
+    color: #a9a4ff;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent1);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #a9a4ff 50%, #00d4aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent1);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── Timeline ── */
+  .timeline-bar {
+    display: flex;
+    gap: 3px;
+    height: 6px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 56px;
+  }
+
+  .tbar { flex: 1; border-radius: 2px; transition: opacity 0.3s; }
+  .tbar:hover { opacity: 0.7; }
+
+  /* ── Phase cards ── */
+  .phases { display: flex; flex-direction: column; gap: 20px; }
+
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .phase:hover {
+    border-color: var(--border2);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .phase-header:hover { background: rgba(255,255,255,0.02); }
+
+  .phase-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid;
+  }
+
+  .phase-num span { font-size: 20px; font-family: 'Syne', sans-serif; font-weight: 800; line-height: 1; }
+
+  .phase-meta { flex: 1; }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .phase-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .phase-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .duration-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .chevron-btn {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+    transition: all 0.3s;
+  }
+
+  .phase.open .chevron-btn { transform: rotate(180deg); border-color: var(--border2); }
+
+  .phase-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase.open .phase-body { display: block; }
+
+  .phase-inner { padding: 28px 24px; }
+
+  /* ── Sections inside phase ── */
+  .section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 600px) {
+    .section-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .phase-right { display: none; }
+  }
+
+  .section-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .section-box.full { grid-column: 1 / -1; }
+
+  .box-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .box-label::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Topic pills */
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .pill {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.2s;
+  }
+
+  .pill:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .pill.highlight {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(0,212,170,0.06);
+  }
+
+  /* Resource list */
+  .res-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .res-item {
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+
+  .res-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .res-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .res-url { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+  /* Project list */
+  .project-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .project-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .project-item:hover { border-color: var(--border2); }
+
+  .proj-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .proj-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .proj-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Tip box */
+  .tip {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border-left: 3px solid;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Skills table */
+  .skills-table { width: 100%; border-collapse: collapse; }
+  .skills-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-table td {
+    font-size: 13px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .skills-table tr:last-child td { border-bottom: none; }
+
+  .level-bar {
+    display: flex; gap: 3px; align-items: center; margin-top: 4px;
+  }
+
+  .lb { width: 20px; height: 4px; border-radius: 2px; }
+
+  /* Phase colors */
+  /* Phase 1 – Blue */
+  .p1 .phase-num { background: rgba(99,149,255,0.1); border-color: rgba(99,149,255,0.3); color: #9ab5ff; }
+  .p1 .phase-title { color: #9ab5ff; }
+  .p1 .duration-badge { border-color: rgba(99,149,255,0.3); color: #9ab5ff; }
+  .p1.open { box-shadow: 0 0 0 1px rgba(99,149,255,0.15); border-color: rgba(99,149,255,0.3); }
+  .p1 .tbar { background: #6395ff; }
+  .p1 .pill.highlight { border-color: #6395ff; color: #9ab5ff; background: rgba(99,149,255,0.08); }
+  .p1 .proj-num { background: rgba(99,149,255,0.12); color: #9ab5ff; }
+  .p1 .tip { background: rgba(99,149,255,0.05); border-color: #6395ff; color: #9ab5ff; }
+  .p1 .res-tag { background: rgba(99,149,255,0.12); color: #9ab5ff; }
+  .p1 .lb.on { background: #6395ff; }
+  .p1 .lb.off { background: rgba(99,149,255,0.2); }
+
+  /* Phase 2 – Green */
+  .p2 .phase-num { background: rgba(0,212,130,0.08); border-color: rgba(0,212,130,0.3); color: #4dd9a0; }
+  .p2 .phase-title { color: #4dd9a0; }
+  .p2 .duration-badge { border-color: rgba(0,212,130,0.3); color: #4dd9a0; }
+  .p2.open { box-shadow: 0 0 0 1px rgba(0,212,130,0.15); border-color: rgba(0,212,130,0.3); }
+  .p2 .tbar { background: #00d482; }
+  .p2 .pill.highlight { border-color: #00d482; color: #4dd9a0; background: rgba(0,212,130,0.08); }
+  .p2 .proj-num { background: rgba(0,212,130,0.1); color: #4dd9a0; }
+  .p2 .tip { background: rgba(0,212,130,0.04); border-color: #00d482; color: #4dd9a0; }
+  .p2 .res-tag { background: rgba(0,212,130,0.1); color: #4dd9a0; }
+  .p2 .lb.on { background: #00d482; }
+  .p2 .lb.off { background: rgba(0,212,130,0.2); }
+
+  /* Phase 3 – Amber */
+  .p3 .phase-num { background: rgba(255,193,7,0.08); border-color: rgba(255,193,7,0.3); color: #ffd54f; }
+  .p3 .phase-title { color: #ffd54f; }
+  .p3 .duration-badge { border-color: rgba(255,193,7,0.3); color: #ffd54f; }
+  .p3.open { box-shadow: 0 0 0 1px rgba(255,193,7,0.15); border-color: rgba(255,193,7,0.3); }
+  .p3 .tbar { background: #ffca28; }
+  .p3 .pill.highlight { border-color: #ffca28; color: #ffd54f; background: rgba(255,193,7,0.08); }
+  .p3 .proj-num { background: rgba(255,193,7,0.1); color: #ffd54f; }
+  .p3 .tip { background: rgba(255,193,7,0.04); border-color: #ffca28; color: #ffd54f; }
+  .p3 .res-tag { background: rgba(255,193,7,0.1); color: #ffd54f; }
+  .p3 .lb.on { background: #ffca28; }
+  .p3 .lb.off { background: rgba(255,193,7,0.2); }
+
+  /* Phase 4 – Purple */
+  .p4 .phase-num { background: rgba(156,99,255,0.1); border-color: rgba(156,99,255,0.3); color: #c4a4ff; }
+  .p4 .phase-title { color: #c4a4ff; }
+  .p4 .duration-badge { border-color: rgba(156,99,255,0.3); color: #c4a4ff; }
+  .p4.open { box-shadow: 0 0 0 1px rgba(156,99,255,0.15); border-color: rgba(156,99,255,0.3); }
+  .p4 .tbar { background: #9c63ff; }
+  .p4 .pill.highlight { border-color: #9c63ff; color: #c4a4ff; background: rgba(156,99,255,0.08); }
+  .p4 .proj-num { background: rgba(156,99,255,0.1); color: #c4a4ff; }
+  .p4 .tip { background: rgba(156,99,255,0.04); border-color: #9c63ff; color: #c4a4ff; }
+  .p4 .res-tag { background: rgba(156,99,255,0.1); color: #c4a4ff; }
+  .p4 .lb.on { background: #9c63ff; }
+  .p4 .lb.off { background: rgba(156,99,255,0.2); }
+
+  /* Phase 5 – Coral */
+  .p5 .phase-num { background: rgba(255,107,107,0.08); border-color: rgba(255,107,107,0.3); color: #ff9a9a; }
+  .p5 .phase-title { color: #ff9a9a; }
+  .p5 .duration-badge { border-color: rgba(255,107,107,0.3); color: #ff9a9a; }
+  .p5.open { box-shadow: 0 0 0 1px rgba(255,107,107,0.15); border-color: rgba(255,107,107,0.3); }
+  .p5 .tbar { background: #ff6b6b; }
+  .p5 .pill.highlight { border-color: #ff6b6b; color: #ff9a9a; background: rgba(255,107,107,0.08); }
+  .p5 .proj-num { background: rgba(255,107,107,0.1); color: #ff9a9a; }
+  .p5 .tip { background: rgba(255,107,107,0.04); border-color: #ff6b6b; color: #ff9a9a; }
+  .p5 .res-tag { background: rgba(255,107,107,0.1); color: #ff9a9a; }
+  .p5 .lb.on { background: #ff6b6b; }
+  .p5 .lb.off { background: rgba(255,107,107,0.2); }
+
+  /* ── Golden rule box ── */
+  .golden {
+    margin: 40px 0;
+    padding: 24px 28px;
+    border-radius: 16px;
+    border: 1px solid rgba(108,99,255,0.3);
+    background: linear-gradient(135deg, rgba(108,99,255,0.06) 0%, rgba(0,212,170,0.04) 100%);
+    text-align: center;
+  }
+
+  .golden-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent1);
+    margin-bottom: 8px;
+  }
+
+  .golden p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── Daily schedule ── */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .sched-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .sched-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 4px;
+  }
+
+  .sched-label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── Tools section ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .tool-card:hover { border-color: var(--border2); }
+
+  .tool-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .tool-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .tool-free {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0,212,170,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(0,212,170,0.2);
+    float: right;
+  }
+
+  /* ── Section headings ── */
+  .section-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 48px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 40px 0 60px;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  footer a { color: var(--accent1); text-decoration: none; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero reveal">
+    <div class="hero-badge">MDC 2nd Year → Gen AI + Full Stack Engineer</div>
+    <h1>Your Complete<br>Developer Roadmap</h1>
+    <p class="hero-sub">From zero to Gen AI + Full Stack Engineer in 18–24 months. Step-by-step, beginner-friendly, 100% actionable.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Phases</div></div>
+      <div class="stat"><div class="stat-num">18–24</div><div class="stat-label">Months</div></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Projects to build</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free resources</div></div>
+    </div>
+
+    <div class="timeline-bar">
+      <div class="tbar p1" style="flex:3.5;background:#6395ff" title="Phase 1: Foundation"></div>
+      <div class="tbar" style="flex:4.5;background:#00d482" title="Phase 2: Full Stack"></div>
+      <div class="tbar" style="flex:3.5;background:#ffca28" title="Phase 3: AI Basics"></div>
+      <div class="tbar" style="flex:4.5;background:#9c63ff" title="Phase 4: Gen AI"></div>
+      <div class="tbar" style="flex:2.5;background:#ff6b6b" title="Phase 5: Deploy & Jobs"></div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="phases">
+
+    <!-- ══════════════════════════════════ PHASE 1 ══════════════════════════════════ -->
+    <div class="phase p1 reveal" id="phase1">
+      <div class="phase-header" onclick="togglePhase('phase1')">
+        <div class="phase-num"><span>01</span>PHASE</div>
+        <div class="phase-meta">
+          <div class="phase-title">The Foundation</div>
+          <div class="phase-subtitle">// Python · HTML/CSS · Git · Linux basics</div>
+        </div>
+        <div class="phase-right">
+          <div class="duration-badge">3–4 months</div>
+          <div class="chevron-btn">▼</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-inner">
+
+          <p style="color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.7">
+            This is the most critical phase. Every single skill you learn later builds on what you learn here.
+            Do not rush. Even if it feels slow — master this phase fully before moving on.
+          </p>
+
+          <div class="section-grid">
+
+            <!-- What to learn -->
+            <div class="section-box full">
+              <div class="box-label">What to learn</div>
+              <div class="topics">
+                <span class="pill highlight">Python variables & data types</span>
+                <span class="pill highlight">Python loops & conditions</span>
+                <span class="pill highlight">Python functions</span>
+                <span class="pill highlight">Python lists, dicts, sets</span>
+                <span class="pill">File handling</span>
+                <span class="pill">Error handling (try/except)</span>
+                <span class="pill">HTML structure</span>
+                <span class="pill">CSS styling</span>
+                <span class="pill">CSS Flexbox & Grid</span>
+                <span class="pill">Git (add, commit, push)</span>
+                <span class="pill">GitHub (upload code)</span>
+                <span class="pill">Terminal / Command Line</span>
+                <span class="pill">VS Code setup</span>
+                <span class="pill">How the internet works (DNS, HTTP)</span>
+              </div>
+            </div>
+
+            <!-- Python deep dive -->
+            <div class="section-box">
+              <div class="box-label">Python — learn in this order</div>
+              <table class="skills-table">
+                <tr><th>Topic</th><th>Difficulty</th></tr>
+                <tr>
+                  <td>Variables, print, input</td>
+                  <td><div class="level-bar"><div class="lb p1 on"></div><div class="lb p1 off"></div><div class="lb p1 off"></div><div class="lb p1 off"></div><div class="lb p1 off"></div></div></td>
+                </tr>
+                <tr>
+                  <td>if/else conditions</td>
+                  <td><div class="level-bar"><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 off"></div><div class="lb p1 off"></div><div class="lb p1 off"></div></div></td>
+                </tr>
+                <tr>
+                  <td>for/while loops</td>
+                  <td><div class="level-bar"><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 off"></div><div class="lb p1 off"></div><div class="lb p1 off"></div></div></td>
+                </tr>
+                <tr>
+                  <td>Functions & modules</td>
+                  <td><div class="level-bar"><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 off"></div><div class="lb p1 off"></div></div></td>
+                </tr>
+                <tr>
+                  <td>Lists, dicts, sets</td>
+                  <td><div class="level-bar"><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 off"></div><div class="lb p1 off"></div></div></td>
+                </tr>
+                <tr>
+                  <td>OOP (classes, objects)</td>
+                  <td><div class="level-bar"><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 on"></div><div class="lb p1 off"></div></div></td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- Resources -->
+            <div class="section-box">
+              <div class="box-label">Best free resources</div>
+              <div class="res-list">
+                <div class="res-item">
+                  <span class="res-tag p1">PYTHON</span>
+                  <div>
+                    <div class="res-text">CS50's Intro to Programming with Python</div>
+                    <div class="res-url">cs50.harvard.edu/python · FREE · Harvard</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p1">PYTHON</span>
+                  <div>
+                    <div class="res-text">Python.org Official Tutorial</div>
+                    <div class="res-url">docs.python.org/3/tutorial · FREE</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p1">WEB</span>
+                  <div>
+                    <div class="res-text">The Odin Project — Foundations</div>
+                    <div class="res-url">theodinproject.com · FREE · Best for beginners</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p1">GIT</span>
+                  <div>
+                    <div class="res-text">Git & GitHub crash course — freeCodeCamp</div>
+                    <div class="res-url">youtube.com/freecodecamp · FREE</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p1">PRACTICE</span>
+                  <div>
+                    <div class="res-text">HackerRank Python domain</div>
+                    <div class="res-url">hackerrank.com · FREE · Solve 1 problem/day</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Projects -->
+          <div class="box-label" style="margin-bottom:12px">Projects to build (show these on GitHub)</div>
+          <div class="project-list">
+            <div class="project-item">
+              <div class="proj-num p1">P1</div>
+              <div>
+                <div class="proj-name">Terminal Calculator</div>
+                <div class="proj-desc">Build a calculator in Python that runs in the terminal. Add, subtract, multiply, divide. Handles errors (like dividing by zero). First real project!</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p1">P2</div>
+              <div>
+                <div class="proj-name">Personal Portfolio Website</div>
+                <div class="proj-desc">Your own webpage using HTML + CSS. Include: your name, what you're learning, your projects list, and contact info. Host it free on GitHub Pages.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p1">P3</div>
+              <div>
+                <div class="proj-name">Number Guessing Game</div>
+                <div class="proj-desc">Python game where computer picks a random number and user guesses it. Practice loops, conditions, and functions together in one project.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p1">P4</div>
+              <div>
+                <div class="proj-name">Static Restaurant or College Website</div>
+                <div class="proj-desc">Multi-page website using only HTML and CSS. Home, About, Menu/Courses, Contact pages. Practice layout, navigation, and CSS styling deeply.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip">
+            <div class="tip-icon">💡</div>
+            <div><strong>Beginner tip:</strong> Spend at least 1.5–2 hours every day. Even on busy days, write at least 10 lines of code. Muscle memory is built through daily repetition, not long weekend sessions. Use Claude or ChatGPT when you get stuck — it's like having a free tutor 24/7.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════ PHASE 2 ══════════════════════════════════ -->
+    <div class="phase p2 reveal" id="phase2">
+      <div class="phase-header" onclick="togglePhase('phase2')">
+        <div class="phase-num"><span>02</span>PHASE</div>
+        <div class="phase-meta">
+          <div class="phase-title">Full Stack Core</div>
+          <div class="phase-subtitle">// JavaScript · React · Node.js/Flask · Databases · APIs</div>
+        </div>
+        <div class="phase-right">
+          <div class="duration-badge">4–5 months</div>
+          <div class="chevron-btn">▼</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-inner">
+
+          <p style="color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.7">
+            Now you become a real web developer. You'll build websites that actually DO things — user login, save data, talk to servers. This phase is intense but incredibly satisfying.
+          </p>
+
+          <div class="section-grid">
+
+            <div class="section-box">
+              <div class="box-label">Frontend (what users see)</div>
+              <div class="topics">
+                <span class="pill highlight">JavaScript fundamentals</span>
+                <span class="pill highlight">DOM manipulation</span>
+                <span class="pill highlight">React.js basics</span>
+                <span class="pill highlight">React hooks (useState, useEffect)</span>
+                <span class="pill">Tailwind CSS</span>
+                <span class="pill">Fetch API / Axios</span>
+                <span class="pill">React Router</span>
+                <span class="pill">Component architecture</span>
+                <span class="pill">State management basics</span>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <div class="box-label">Backend (server logic)</div>
+              <div class="topics">
+                <span class="pill highlight">Node.js + Express.js</span>
+                <span class="pill highlight">REST API design</span>
+                <span class="pill highlight">PostgreSQL or MongoDB</span>
+                <span class="pill highlight">JWT Authentication</span>
+                <span class="pill">CRUD operations</span>
+                <span class="pill">Middleware concept</span>
+                <span class="pill">Environment variables (.env)</span>
+                <span class="pill">Postman (API testing)</span>
+              </div>
+            </div>
+
+            <div class="section-box full">
+              <div class="box-label">Best free resources</div>
+              <div class="res-list">
+                <div class="res-item">
+                  <span class="res-tag p2">JS</span>
+                  <div>
+                    <div class="res-text">javascript.info — The Modern JavaScript Tutorial</div>
+                    <div class="res-url">javascript.info · FREE · Best JavaScript resource on the internet</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p2">REACT</span>
+                  <div>
+                    <div class="res-text">Official React Docs (react.dev) + Scrimba React course</div>
+                    <div class="res-url">react.dev · FREE · Interactive + hands-on</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p2">BACKEND</span>
+                  <div>
+                    <div class="res-text">freeCodeCamp — Back End Development and APIs</div>
+                    <div class="res-url">freecodecamp.org · FREE · Earn certificate too</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p2">DB</span>
+                  <div>
+                    <div class="res-text">SQLZoo + PostgreSQL Tutorial</div>
+                    <div class="res-url">sqlzoo.net · FREE · Interactive SQL learning</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p2">FULL</span>
+                  <div>
+                    <div class="res-text">The Odin Project — Full Stack JavaScript path</div>
+                    <div class="res-url">theodinproject.com · FREE · Project-based, highly recommended</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="box-label" style="margin-bottom:12px">Projects to build</div>
+          <div class="project-list">
+            <div class="project-item">
+              <div class="proj-num p2">P1</div>
+              <div>
+                <div class="proj-name">Weather App</div>
+                <div class="proj-desc">React frontend + OpenWeatherMap free API. User types a city name, app shows temperature, weather condition, humidity. Practice API calls, state, and conditional rendering.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p2">P2</div>
+              <div>
+                <div class="proj-name">Full Blog Website with Auth</div>
+                <div class="proj-desc">React frontend + Node.js/Express backend + PostgreSQL. Users can register, login, write posts, edit and delete them. Complete full stack CRUD application.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p2">P3</div>
+              <div>
+                <div class="proj-name">Expense Tracker</div>
+                <div class="proj-desc">Track income and expenses. User-specific data stored in database. Charts showing spending trends. Practice React state management + backend data persistence.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p2">P4</div>
+              <div>
+                <div class="proj-name">MDC Study Group Finder</div>
+                <div class="proj-desc">App where your college students can list study groups, join them, and chat. Build something useful for YOUR college — great for resume storytelling.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip">
+            <div class="tip-icon">⚡</div>
+            <div><strong>Important choice:</strong> For backend, pick ONE language — either Node.js (JavaScript) or Flask (Python). Node.js is recommended if you want one language everywhere. Flask is easier if you love Python. Do NOT learn both at the same time.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════ PHASE 3 ══════════════════════════════════ -->
+    <div class="phase p3 reveal" id="phase3">
+      <div class="phase-header" onclick="togglePhase('phase3')">
+        <div class="phase-num"><span>03</span>PHASE</div>
+        <div class="phase-meta">
+          <div class="phase-title">AI & Machine Learning Basics</div>
+          <div class="phase-subtitle">// ML concepts · NumPy · Pandas · Scikit-learn · AI APIs</div>
+        </div>
+        <div class="phase-right">
+          <div class="duration-badge">3–4 months</div>
+          <div class="chevron-btn">▼</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-inner">
+
+          <p style="color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.7">
+            This is where AI begins. You'll learn how machine learning actually works, use Python's AI libraries, and start calling real AI APIs (OpenAI, Anthropic Claude, Google Gemini) to build intelligent apps.
+          </p>
+
+          <div class="section-grid">
+
+            <div class="section-box">
+              <div class="box-label">ML & Data concepts</div>
+              <div class="topics">
+                <span class="pill highlight">What is Machine Learning?</span>
+                <span class="pill highlight">Supervised vs Unsupervised learning</span>
+                <span class="pill highlight">Training data & testing data</span>
+                <span class="pill">Overfitting / Underfitting</span>
+                <span class="pill">Classification vs Regression</span>
+                <span class="pill">Accuracy, Precision, Recall</span>
+                <span class="pill">What are neural networks?</span>
+                <span class="pill">What are embeddings?</span>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <div class="box-label">Python AI libraries</div>
+              <div class="topics">
+                <span class="pill highlight">NumPy (math arrays)</span>
+                <span class="pill highlight">Pandas (data tables)</span>
+                <span class="pill highlight">Scikit-learn (ML models)</span>
+                <span class="pill highlight">Matplotlib (charts)</span>
+                <span class="pill">Jupyter Notebooks</span>
+                <span class="pill">OpenAI Python library</span>
+                <span class="pill">Anthropic Python library</span>
+                <span class="pill">Google Generative AI SDK</span>
+              </div>
+            </div>
+
+            <div class="section-box full">
+              <div class="box-label">Best free resources</div>
+              <div class="res-list">
+                <div class="res-item">
+                  <span class="res-tag p3">ML</span>
+                  <div>
+                    <div class="res-text">Machine Learning Specialization — Andrew Ng</div>
+                    <div class="res-url">coursera.org · FREE to audit · Best ML intro in the world</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p3">DATA</span>
+                  <div>
+                    <div class="res-text">Kaggle Free Micro-Courses (Pandas, NumPy, ML)</div>
+                    <div class="res-url">kaggle.com/learn · FREE · 4-hour focused mini courses</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p3">AI API</span>
+                  <div>
+                    <div class="res-text">OpenAI Quickstart + Anthropic Docs</div>
+                    <div class="res-url">platform.openai.com/docs · docs.anthropic.com · FREE</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p3">PROMPT</span>
+                  <div>
+                    <div class="res-text">Prompt Engineering Guide</div>
+                    <div class="res-url">promptingguide.ai · FREE · Learn to talk to AI models well</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p3">PRACTICE</span>
+                  <div>
+                    <div class="res-text">Kaggle Competitions (beginner ones)</div>
+                    <div class="res-url">kaggle.com · FREE · Real datasets, real problems</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="box-label" style="margin-bottom:12px">Projects to build</div>
+          <div class="project-list">
+            <div class="project-item">
+              <div class="proj-num p3">P1</div>
+              <div>
+                <div class="proj-name">AI Chatbot Web App</div>
+                <div class="proj-desc">React frontend + Flask/Node backend + Claude or GPT API. Users chat with the AI bot. Has conversation history. First real AI-powered full stack app you'll build!</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p3">P2</div>
+              <div>
+                <div class="proj-name">Movie Recommendation System</div>
+                <div class="proj-desc">Python + Pandas + Scikit-learn. Takes user preferences and recommends movies using collaborative filtering. Use the free MovieLens dataset from Kaggle.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p3">P3</div>
+              <div>
+                <div class="proj-name">AI Study Notes Summarizer</div>
+                <div class="proj-desc">Paste your lecture notes → AI summarizes key points, generates 5 quiz questions, and creates flashcards. Extremely useful for your own MDC studies!</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p3">P4</div>
+              <div>
+                <div class="proj-name">Spam Email Classifier</div>
+                <div class="proj-desc">Classic ML project using Scikit-learn. Train a model on spam/ham email dataset. Classify new emails as spam or not. Great for learning ML pipeline end-to-end.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip">
+            <div class="tip-icon">🧠</div>
+            <div><strong>Don't fear the math:</strong> You don't need to understand every equation. Focus on understanding WHAT the algorithm does and WHY, not the math behind it. The math can come later. Many successful AI engineers use libraries without deep math knowledge.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════ PHASE 4 ══════════════════════════════════ -->
+    <div class="phase p4 reveal" id="phase4">
+      <div class="phase-header" onclick="togglePhase('phase4')">
+        <div class="phase-num"><span>04</span>PHASE</div>
+        <div class="phase-meta">
+          <div class="phase-title">Gen AI Engineering</div>
+          <div class="phase-subtitle">// LLMs · RAG · LangChain · Vector DBs · AI Agents · Fine-tuning</div>
+        </div>
+        <div class="phase-right">
+          <div class="duration-badge">4–5 months</div>
+          <div class="chevron-btn">▼</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-inner">
+
+          <p style="color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.7">
+            This is what makes you a Gen AI Engineer — someone who builds real products using large language models. This is the hottest skill in tech right now and the one companies are paying the most for.
+          </p>
+
+          <div class="section-grid">
+
+            <div class="section-box">
+              <div class="box-label">Core Gen AI concepts</div>
+              <div class="topics">
+                <span class="pill highlight">How LLMs work (tokens, context window)</span>
+                <span class="pill highlight">What is RAG?</span>
+                <span class="pill highlight">What are embeddings?</span>
+                <span class="pill highlight">What are AI Agents?</span>
+                <span class="pill">Chunking strategies</span>
+                <span class="pill">System prompts & prompt templates</span>
+                <span class="pill">Temperature & model parameters</span>
+                <span class="pill">Streaming responses</span>
+                <span class="pill">Tool / function calling</span>
+                <span class="pill">Fine-tuning basics</span>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <div class="box-label">Libraries & tools to master</div>
+              <div class="topics">
+                <span class="pill highlight">LangChain</span>
+                <span class="pill highlight">LlamaIndex</span>
+                <span class="pill highlight">ChromaDB (vector DB)</span>
+                <span class="pill highlight">Pinecone (vector DB)</span>
+                <span class="pill">Hugging Face Transformers</span>
+                <span class="pill">Hugging Face Spaces</span>
+                <span class="pill">Gradio (fast AI UIs)</span>
+                <span class="pill">Streamlit (AI dashboards)</span>
+                <span class="pill">LangSmith (debugging)</span>
+                <span class="pill">Ollama (run AI locally)</span>
+              </div>
+            </div>
+
+            <!-- RAG explanation -->
+            <div class="section-box full" style="border-color:rgba(156,99,255,0.25); background: rgba(156,99,255,0.04)">
+              <div class="box-label">What is RAG? (Most important Gen AI concept)</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px">
+                RAG = Retrieval Augmented Generation. Instead of relying only on what the AI already knows, you give it access to YOUR documents. The AI searches your documents first, then answers.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;align-items:center">
+                <span style="padding:6px 12px;background:rgba(156,99,255,0.1);border:1px solid rgba(156,99,255,0.3);border-radius:8px;color:#c4a4ff">User asks question</span>
+                <span style="color:var(--muted)">→</span>
+                <span style="padding:6px 12px;background:rgba(156,99,255,0.1);border:1px solid rgba(156,99,255,0.3);border-radius:8px;color:#c4a4ff">Search your docs</span>
+                <span style="color:var(--muted)">→</span>
+                <span style="padding:6px 12px;background:rgba(156,99,255,0.1);border:1px solid rgba(156,99,255,0.3);border-radius:8px;color:#c4a4ff">Find relevant chunks</span>
+                <span style="color:var(--muted)">→</span>
+                <span style="padding:6px 12px;background:rgba(156,99,255,0.1);border:1px solid rgba(156,99,255,0.3);border-radius:8px;color:#c4a4ff">Send to LLM with context</span>
+                <span style="color:var(--muted)">→</span>
+                <span style="padding:6px 12px;background:rgba(156,99,255,0.15);border:1px solid rgba(156,99,255,0.5);border-radius:8px;color:#c4a4ff;font-weight:600">Accurate answer ✓</span>
+              </div>
+            </div>
+
+            <div class="section-box full">
+              <div class="box-label">Best free resources</div>
+              <div class="res-list">
+                <div class="res-item">
+                  <span class="res-tag p4">GEN AI</span>
+                  <div>
+                    <div class="res-text">DeepLearning.AI Short Courses (LangChain, RAG, Agents)</div>
+                    <div class="res-url">learn.deeplearning.ai · FREE · 1–2 hour focused courses, best quality</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p4">LLM</span>
+                  <div>
+                    <div class="res-text">LangChain Official Docs + Tutorials</div>
+                    <div class="res-url">python.langchain.com · FREE · Has many example notebooks</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p4">HF</span>
+                  <div>
+                    <div class="res-text">Hugging Face NLP Course</div>
+                    <div class="res-url">huggingface.co/learn · FREE · Learn transformers from scratch</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p4">LOCAL</span>
+                  <div>
+                    <div class="res-text">Ollama — Run AI models locally on your laptop</div>
+                    <div class="res-url">ollama.ai · FREE · Run Llama, Mistral locally, no API cost</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p4">AGENT</span>
+                  <div>
+                    <div class="res-text">LangGraph & AI Agents course — DeepLearning.AI</div>
+                    <div class="res-url">learn.deeplearning.ai · FREE · Build agents that take actions</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="box-label" style="margin-bottom:12px">Projects to build (these get you hired)</div>
+          <div class="project-list">
+            <div class="project-item">
+              <div class="proj-num p4">P1</div>
+              <div>
+                <div class="proj-name">"Chat with your PDF" App (RAG)</div>
+                <div class="proj-desc">Upload any PDF → AI reads it → Ask questions about it. Built with LangChain + ChromaDB + React frontend. This is the #1 most requested Gen AI demo for interviews.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p4">P2</div>
+              <div>
+                <div class="proj-name">AI Study Assistant for MDC Syllabus</div>
+                <div class="proj-desc">Upload your entire semester syllabus and notes → AI answers questions, creates practice tests, explains concepts. RAG system personalized for YOUR college syllabus.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p4">P3</div>
+              <div>
+                <div class="proj-name">AI Web Research Agent</div>
+                <div class="proj-desc">AI agent that takes a topic, searches the web autonomously, reads multiple pages, synthesizes information, and writes a structured report. Uses LangChain agents + tool calling.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p4">P4</div>
+              <div>
+                <div class="proj-name">AI Customer Support Bot</div>
+                <div class="proj-desc">A chatbot trained on a company's FAQ/documentation using RAG. Answers customer queries accurately. Can be deployed as a widget on any website. Very marketable project.</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-num p4">P5</div>
+              <div>
+                <div class="proj-name">Code Review AI Tool</div>
+                <div class="proj-desc">Paste your code → AI reviews it for bugs, suggests improvements, explains what each function does, and gives it a quality score. Combine your full stack + Gen AI skills.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip">
+            <div class="tip-icon">🚀</div>
+            <div><strong>Most in-demand skill:</strong> RAG (Retrieval Augmented Generation) is the most requested Gen AI skill by companies in 2025–2026. Master this thoroughly. If you can build a solid RAG system and explain how it works, you are already hireable as a junior Gen AI engineer.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════ PHASE 5 ══════════════════════════════════ -->
+    <div class="phase p5 reveal" id="phase5">
+      <div class="phase-header" onclick="togglePhase('phase5')">
+        <div class="phase-num"><span>05</span>PHASE</div>
+        <div class="phase-meta">
+          <div class="phase-title">Deploy, Portfolio & Get Hired</div>
+          <div class="phase-subtitle">// Docker · Cloud · System Design · DSA · Interviews</div>
+        </div>
+        <div class="phase-right">
+          <div class="duration-badge">2–3 months</div>
+          <div class="chevron-btn">▼</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-inner">
+
+          <p style="color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.7">
+            You've built great projects. Now you make them available to the world, build your professional presence, and start getting interviews. This phase is about packaging yourself as an engineer.
+          </p>
+
+          <div class="section-grid">
+
+            <div class="section-box">
+              <div class="box-label">Technical skills</div>
+              <div class="topics">
+                <span class="pill highlight">Docker (containerize apps)</span>
+                <span class="pill highlight">Deploy on Vercel (frontend)</span>
+                <span class="pill highlight">Deploy on Railway / Render (backend)</span>
+                <span class="pill">AWS basics (EC2, S3, Lambda)</span>
+                <span class="pill">CI/CD (GitHub Actions)</span>
+                <span class="pill">Environment management</span>
+                <span class="pill">System Design basics</span>
+                <span class="pill">DSA for interviews (easy-medium)</span>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <div class="box-label">Portfolio checklist</div>
+              <div class="res-list">
+                <div class="res-item">
+                  <span class="res-tag p5" style="background:rgba(255,107,107,0.15)">MUST</span>
+                  <div class="res-text">4+ deployed projects on GitHub with README</div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5" style="background:rgba(255,107,107,0.15)">MUST</span>
+                  <div class="res-text">2+ Gen AI projects (RAG app, chatbot)</div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5" style="background:rgba(255,107,107,0.15)">MUST</span>
+                  <div class="res-text">Personal website (yourname.dev)</div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5" style="background:rgba(255,107,107,0.15)">MUST</span>
+                  <div class="res-text">LinkedIn profile with all projects</div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5" style="background:rgba(255,107,107,0.1)">GOOD</span>
+                  <div class="res-text">Technical blog posts (write what you learn)</div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5" style="background:rgba(255,107,107,0.1)">GOOD</span>
+                  <div class="res-text">Open source contributions</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-box full">
+              <div class="box-label">Job titles to apply for</div>
+              <div class="topics">
+                <span class="pill highlight">Gen AI Engineer</span>
+                <span class="pill highlight">Full Stack Developer</span>
+                <span class="pill highlight">AI/ML Engineer</span>
+                <span class="pill highlight">Backend Developer</span>
+                <span class="pill">AI Product Engineer</span>
+                <span class="pill">Software Engineer (AI focus)</span>
+                <span class="pill">ML Engineer</span>
+                <span class="pill">LLM Application Developer</span>
+                <span class="pill">AI Solutions Engineer</span>
+              </div>
+            </div>
+
+            <div class="section-box full">
+              <div class="box-label">Best free resources</div>
+              <div class="res-list">
+                <div class="res-item">
+                  <span class="res-tag p5">DOCKER</span>
+                  <div>
+                    <div class="res-text">Docker's official "Getting Started" tutorial</div>
+                    <div class="res-url">docs.docker.com/get-started · FREE · Best Docker intro</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5">DEPLOY</span>
+                  <div>
+                    <div class="res-text">Vercel, Railway, Render — free tiers for deployment</div>
+                    <div class="res-url">vercel.com · railway.app · render.com · All FREE to start</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5">DSA</span>
+                  <div>
+                    <div class="res-text">NeetCode 150 — Curated LeetCode for interviews</div>
+                    <div class="res-url">neetcode.io · FREE · Start with easy problems, 2–3 per day</div>
+                  </div>
+                </div>
+                <div class="res-item">
+                  <span class="res-tag p5">SYSTEM</span>
+                  <div>
+                    <div class="res-text">System Design Primer by donnemartin</div>
+                    <div class="res-url">github.com/donnemartin/system-design-primer · FREE · 250k+ stars</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="tip">
+            <div class="tip-icon">🎯</div>
+            <div><strong>Start applying from Phase 3:</strong> Don't wait until Phase 5 to start applying. Apply for internships from Phase 3 onwards. Even rejections teach you what to improve. Real job experience accelerates your growth faster than any tutorial. Internships during MDC 3rd year is a realistic and excellent goal.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end phases -->
+
+  <!-- DAILY SCHEDULE -->
+  <h2 class="section-heading reveal">Suggested Daily Schedule</h2>
+  <div class="schedule-grid reveal">
+    <div class="sched-card">
+      <div class="sched-time">1.5 hr</div>
+      <div class="sched-label">Learning (videos / reading)</div>
+    </div>
+    <div class="sched-card">
+      <div class="sched-time">1.0 hr</div>
+      <div class="sched-label">Coding practice / project work</div>
+    </div>
+    <div class="sched-card">
+      <div class="sched-time">0.5 hr</div>
+      <div class="sched-label">Review what you built today</div>
+    </div>
+    <div class="sched-card">
+      <div class="sched-time">3 hr</div>
+      <div class="sched-label">Total daily commitment</div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <h2 class="section-heading reveal">Essential Free Tools to Install Now</h2>
+  <div class="tools-grid reveal">
+    <div class="tool-card">
+      <div class="tool-name">VS Code <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">Code editor. The best one. Install Python + ESLint + Prettier extensions.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Python 3.11+ <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">Download from python.org. Your main programming language for AI.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Git + GitHub <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">Version control. Every project goes on GitHub from day 1.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Node.js <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">For running JavaScript on your computer. Needed for React development.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Postman <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">Test your APIs. Essential when building backends.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Jupyter Notebook <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">Interactive Python environment. Used for all AI/ML experimentation.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Docker Desktop <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">Package and deploy your apps. Learn this in Phase 5.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Claude / ChatGPT <span class="tool-free">FREE</span></div>
+      <div class="tool-desc">Use as a tutor when stuck. Explain errors, ask for simpler explanations.</div>
+    </div>
+  </div>
+
+  <!-- GOLDEN RULE -->
+  <div class="golden reveal">
+    <div class="golden-title">The Golden Rule</div>
+    <p>
+      Read less. Build more. Every hour of tutorial watching must be matched by an hour of coding.
+      A student with 5 mediocre projects beats a student with 50 certificates every single time.
+      Start from today. Not tomorrow. Today.
+    </p>
+  </div>
+
+  <footer>
+    <div style="margin-bottom:8px">Made for an MDC 2nd Year student who wants to become a Gen AI + Full Stack Engineer</div>
+    <div>Start with Phase 1 · Stay consistent · The rest will follow.</div>
+  </footer>
+
+</div><!-- end wrap -->
+
+<script>
+  function togglePhase(id) {
+    const phase = document.getElementById(id);
+    phase.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Auto-open Phase 1 on load
+  setTimeout(() => togglePhase('phase1'), 400);
+</script>
+</body>
+</html>
